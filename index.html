@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galería</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#111;
+    color:#F5F5F5;
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+.imagen{
+    flex:0 0 45%;
+    text-align:center;
+    overflow:hidden;       /* importante */
+    border-radius:20px;    /* radio del borde */
+}
+
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:60px 30px;
+}
+
+.section{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:70px;
+    margin-bottom:50px;
+}
+
+.section.reverse{
+    flex-direction:row-reverse;
+}
+
+.image-box{
+    flex:0 0 400px; /* Limita tamaño */
+    max-width:400px;
+}
+
+.image-box img{
+    width:100%;
+    height:auto;
+    display:block;
+    transition:transform 0.35s ease;
+    border-radius:10px;    /* radio del borde */
+}
+
+.image-box:hover img{
+    transform:scale(1.06);
+}
+
+.content{
+    flex:1;
+    max-width:700px;
+}
+
+.content h2{
+    font-size:3rem;
+    color:#FFF;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.content p{
+    font-size:1.1rem;
+    color:#CFCFCF;
+    line-height:1.8;
+}
+
+/* Texto alineado a la derecha en la segunda fila */
+.section.reverse .content{
+    text-align:right;
+}
+
+@media (max-width:768px){
+
+    .section,
+    .section.reverse{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .section.reverse .content{
+        text-align:center;
+    }
+
+    .content{
+        text-align:center;
+    }
+
+    .content h2{
+        font-size:2rem;
+    }
+
+    .image-box{
+        max-width:300px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- FILA 1 -->
+    <div class="section">
+
+        <div class="image-box">
+            <img src="imagen1.png" alt="Imagen 1">
+        </div>
+
+        <div class="content">
+            <h2>Stage Tech</h2>
+            <p>
+                Pathlist. Guia de Conexiones físicas a DSNK TIO1 y TI2O. 
+            </p>
+        </div>
+
+    </div>
+
+    <!-- FILA 2 -->
+    <div class="section reverse">
+
+        <div class="image-box">
+            <img src="imagen2.png" alt="Imagen 2">
+        </div>
+
+        <div class="content">
+            <h2>IEM</h2>
+            <p>
+               Guía de conexiones para monitero Personal y canales de StageMix 
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
